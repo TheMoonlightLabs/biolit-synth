@@ -1,0 +1,10 @@
+{
+  "name": "biolit-synth",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Federated open-science literature search & synthesis API (EuropePMC + arXiv) + interactive web app.",
+  "scripts": {
+    "test": "node --test test/biolit.test.mjs",
+    "build": "node scripts/build-worker.mjs"
+  }
+}
