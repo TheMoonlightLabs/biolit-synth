@@ -10,8 +10,8 @@ import {
 import { formatBibtex, formatApa, formatRis } from "../src/citations.mjs";
 import { handleRequest } from "../src/worker-core.mjs";
 
-test("decodeXmlEntities decodes named and numeric entities", () => {
-  assert.equal(decodeXmlEntities("CO&#8322; &amp; &lt;enzyme&gt;"), "CO₂ & <enzyme>");
+test("decodeXmlEntities decodes named/numeric entities and strips inline HTML tags", () => {
+  assert.equal(decodeXmlEntities("CO&#8322; &amp; <sup>1-3</sup> &lt;enzyme&gt;"), "CO₂ & 1-3 <enzyme>");
 });
 
 test("normalizeDoi strips URL prefix and lowercases", () => {
