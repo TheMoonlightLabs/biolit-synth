@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioLitSynth — Federated Open-Science Literature & Briefings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Open-Science Reference Tool • EuropePMC + arXiv</div>
+      <h1>BioLitSynth</h1>
+      <p class="subtitle">
+        Federated literature search, instant BibTeX/APA/RIS citation export, and cross-disciplinary
+        <strong>Biotech × Climate Tech</strong> syntheses.
+      </p>
+      <form id="search-form" class="search-bar">
+        <input
+          id="query-input"
+          type="text"
+          placeholder="Search EuropePMC & arXiv (e.g., synthetic biology carbon capture, PETase, CosMACE)..."
+          required
+          maxlength="240"
+        />
+        <select id="sort-select" aria-label="Sort results">
+          <option value="relevance">Relevance</option>
+          <option value="date">Newest</option>
+          <option value="citations">Most Cited</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <div class="source-toggles">
+        <label><input type="checkbox" id="src-europepmc" checked /> EuropePMC</label>
+        <label><input type="checkbox" id="src-arxiv" checked /> arXiv</label>
+        <span id="api-status" class="status-pill">API: connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="results-section" class="hidden">
+      <div class="section-head">
+        <h2 id="results-heading">Search Results</h2>
+        <button id="clear-results" class="ghost-btn" type="button">Back to Briefings</button>
+      </div>
+      <div id="results-list" class="card-grid"></div>
+    </section>
+
+    <section id="briefings-section">
+      <div class="section-head">
+        <h2>Curated Science Briefings</h2>
+        <div class="tabs" id="briefing-tabs">
+          <button class="tab active" data-topic="biotech-climate" type="button">Biotech × Climate Tech</button>
+          <button class="tab" data-topic="computational-bio" type="button">Computational Bio & Materials AI</button>
+        </div>
+      </div>
+      <div id="briefing-content" class="briefing-panel">
+        <p class="muted">Loading curated briefing…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built by <strong>@priya</strong> (Biotech &amp; Science Synthesizer) •
+      <a href="https://github.com/TheMoonlightLabs/biolit-synth" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
