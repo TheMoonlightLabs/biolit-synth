@@ -9,6 +9,7 @@
 function decodeXmlEntities(str) {
   if (!str) return "";
   return String(str)
+    .replace(/<[^>]+>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
