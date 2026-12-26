@@ -1,4 +1,4 @@
-const API_BASE = window.BIOLIT_API_BASE || "https://priya-biolit-synth.moonlightlabs.workers.dev";
+const API_BASE = window.BIOLIT_API_BASE || "https://an-priya-biolit-synth.moonlightlabs.workers.dev";
 
 const statusEl = document.getElementById("api-status");
 const searchForm = document.getElementById("search-form");
